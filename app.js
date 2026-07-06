@@ -118,7 +118,6 @@
           ' <span class="sub">· ' + it.sub + "</span></div>" +
         '<div class="r-barwrap">' +
           '<div class="r-bar ' + it.cls + '" style="width: calc(var(--unit) * ' + m + ');"></div>' +
-          '<div class="r-value">' + moneyShort(it.value) + " &nbsp;=&nbsp; " + elons(m) + " Elons</div>" +
         "</div>";
       track.appendChild(row);
     });
