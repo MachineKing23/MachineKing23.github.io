@@ -287,7 +287,14 @@ output {
   padding: 0.5rem 1rem; border: 1px solid var(--line);
   border-radius: 999px; color: var(--muted); margin-bottom: 1.5rem;
 }
-.legend .swatch { width: 2.4rem; height: 0.8rem; border-radius: 3px; background: var(--gold); }
+.legend .swatch {
+  position: relative; width: 2.4rem; height: 0.85rem; background: transparent;
+  border-left: 2px solid var(--muted); border-right: 2px solid var(--muted); border-radius: 0;
+}
+.legend .swatch::before {
+  content: ""; position: absolute; top: 50%; left: 0; right: 0;
+  height: 2px; background: var(--muted); transform: translateY(-50%);
+}
 .legend strong { color: var(--ink); }
 
 .swipe-hint { color: var(--blue); font-weight: 600; margin-bottom: 0.8rem; font-size: 0.95rem; }
@@ -318,18 +325,30 @@ output {
 }
 
 .r-item { position: relative; margin: 1.4rem 0; }
-/* sticky caption stays readable while the bars scroll sideways (mobile fix) */
+/* column is exactly the bar's width, so the label can only stick that far */
+.r-col { position: relative; }
+/* label pins to the left while its bar is in view, then falls off with it */
 .r-caption {
   position: sticky; left: 1.5rem; z-index: 5;
-  width: fit-content; max-width: calc(100vw - 4rem);
+  width: fit-content; white-space: nowrap;
   font-weight: 700; margin-bottom: 0.5rem; font-size: 1rem;
 }
 .r-caption .sub { color: var(--muted); font-weight: 400; font-size: 0.85rem; }
 .r-barwrap { display: flex; align-items: center; gap: 0.8rem; }
 .r-bar {
-  height: 2.6rem; border-radius: 6px; flex-shrink: 0; min-width: 3px;
+  height: 2.6rem; width: 100%; border-radius: 6px; min-width: 3px;
   background: var(--gold); box-shadow: 0 4px 14px rgba(0,0,0,0.4);
+  cursor: help; transition: filter 0.15s;
 }
+.r-bar:hover { filter: brightness(1.15); }
+.r-tip {
+  position: absolute; z-index: 30; pointer-events: none; display: none;
+  transform: translate(-50%, -100%);
+  background: #1e2129; border: 1px solid var(--line); border-radius: 8px;
+  padding: 6px 10px; white-space: nowrap; box-shadow: 0 6px 20px rgba(0,0,0,0.55);
+}
+.r-tip .tip-main { display: block; font-family: "Archivo", sans-serif; font-weight: 800; color: var(--ink); font-size: 0.95rem; }
+.r-tip .tip-sub { display: block; color: var(--muted); font-size: 0.78rem; margin-top: 1px; }
 .r-bar.red { background: linear-gradient(90deg, #7a332e, var(--red)); }
 .r-bar.gold { background: linear-gradient(90deg, #6a5638, var(--gold)); }
 .r-bar.blue { background: linear-gradient(90deg, #2f4054, var(--blue)); }

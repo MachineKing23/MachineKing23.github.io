@@ -58,7 +58,6 @@
 
   /* ---------- hero ---------- */
   set("spendingElons", String(Math.floor(SPENDING / MUSK))); // clean "7"
-  set("oneMuskValue", money(MUSK));
 
   /* ---------- where it goes (budget cards) ---------- */
   setElonsCard("bdSocial", SOCIAL);
@@ -114,13 +113,30 @@
       const row = document.createElement("div");
       row.className = "r-item";
       row.innerHTML =
-        '<div class="r-caption">' + it.label +
-          ' <span class="sub">· ' + it.sub + "</span></div>" +
-        '<div class="r-barwrap">' +
-          '<div class="r-bar ' + it.cls + '" style="width: calc(var(--unit) * ' + m + ');"></div>' +
+        '<div class="r-col" style="width: calc(var(--unit) * ' + m + ');">' +
+          '<div class="r-caption">' + it.label +
+            ' <span class="sub">· ' + it.sub + "</span></div>" +
+          '<div class="r-bar ' + it.cls + '" data-main="' + moneyExact(it.value) +
+            '" data-sub="' + elons(m) + ' Elons"></div>' +
         "</div>";
       track.appendChild(row);
     });
+
+    // hover a bar to reveal its real dollar figure
+    const tip = document.createElement("div");
+    tip.className = "r-tip";
+    track.appendChild(tip);
+    track.addEventListener("mousemove", function (e) {
+      const bar = e.target.closest ? e.target.closest(".r-bar") : null;
+      if (!bar) { tip.style.display = "none"; return; }
+      tip.innerHTML = '<span class="tip-main">' + bar.dataset.main +
+        '</span><span class="tip-sub">' + bar.dataset.sub + "</span>";
+      tip.style.display = "block";
+      const r = track.getBoundingClientRect();
+      tip.style.left = (e.clientX - r.left) + "px";
+      tip.style.top = (e.clientY - r.top - 14) + "px";
+    });
+    track.addEventListener("mouseleave", function () { tip.style.display = "none"; });
   })();
 
   /* ---------- interactive calculator ---------- */
